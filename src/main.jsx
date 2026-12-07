@@ -921,7 +921,7 @@ function Profile() {
     setDeleteBusy(true); setDeleteError('')
     try {
       if (passwordProvider && !identityReverified) await reauthenticateWithPassword(user.email, deletePassword)
-      await deleteMyAccount()
+      await deleteMyAccount({ password: deletePassword, confirmation: deleteConfirmation })
       try { await clearLocalSession() } catch {}
       navigate('/', { replace: true, state: { accountDeleted: true } })
     } catch (err) {
@@ -961,8 +961,8 @@ function Profile() {
       </div>}
       {!identityReverified && !passwordProvider && <div className="notice"><ShieldCheck size={15} /> You’ll sign in again with {provider} before deletion can proceed.</div>}
       <form className="delete-confirm-form" onSubmit={confirmAccountDeletion}>
-        {!identityReverified && passwordProvider && <Field label="Confirm your password" type="password" autoComplete="current-password" value={deletePassword} onChange={(event) => setDeletePassword(event.target.value)} required />}
-        <Field label="Type DELETE to confirm" value={deleteConfirmation} onChange={(event) => setDeleteConfirmation(event.target.value)} autoComplete="off" required />
+        {!identityReverified && passwordProvider && <Field label="Confirm your password" type="password" autoComplete="current-password" value={deletePassword} onChange={(event) => { setDeletePassword(event.target.value); setDeleteError('') }} required />}
+        <Field label="Type DELETE to confirm" value={deleteConfirmation} onChange={(event) => { setDeleteConfirmation(event.target.value); setDeleteError('') }} autoComplete="off" required />
         <div className="dialog-actions">
           <button type="button" className="btn btn-outline-green" onClick={() => setDeleteOpen(false)} disabled={deleteBusy}>Cancel</button>
           {!identityReverified && !passwordProvider

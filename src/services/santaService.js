@@ -41,8 +41,10 @@ export const transferGroupHost = (groupId, newHostId) => rpc('transfer_secret_sa
   p_group_id: groupId,
   p_new_host_id: newHostId,
 })
-export async function deleteMyAccount() {
-  const { data, error } = await client().functions.invoke('delete-account', { body: {} })
+export async function deleteMyAccount({ password, confirmation }) {
+  const { data, error } = await client().functions.invoke('delete-account', {
+    body: { password, confirmation },
+  })
   if (error) {
     const context = error.context
     let details = null
