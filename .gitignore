@@ -1,0 +1,44 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+dev-dist/
+
+# Local development
+.vite/
+*.local
+.DS_Store
+Thumbs.db
+
+# IDE and editor files
+.vscode/
+.idea/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.log
+
+# Testing and coverage artifacts
+coverage/
+
+# Supabase local-only state (keep migrations, functions, and config tracked)
+supabase/.temp/
+supabase/.branches/
+supabase/.cache/
+supabase/logs/
+supabase/.env
+supabase/.env.*
+
+# Local layout scratch files
+.tmp-envelope-layout.html
+envelope-layout-test.html

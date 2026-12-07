@@ -1,0 +1,17 @@
+# Supabase CLI project configuration. Local development defaults are used
+# unless an option is explicitly set. Keep the private schema out of the API.
+project_id = "my-santa-pwa"
+
+[api]
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+
+[functions.push-notifications]
+verify_jwt = true
+
+[functions.delete-account]
+verify_jwt = true
